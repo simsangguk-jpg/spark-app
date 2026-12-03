@@ -2,40 +2,49 @@ name: Build Flutter APK
 
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:
+      branches: [ main ]
+        workflow_dispatch:
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+        jobs:
+          build:
+              runs-on: ubuntu-latest
+                  steps:
+                        - uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'zulu'
-          java-version: '17'
+                              - name: Set up Java
+                                      uses: actions/setup-java@v4
+                                              with:
+                                                        distribution: 'zulu'
+                                                                  java-version: '17'
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.24.0'
-          channel: 'stable'
-
-      - name: Generate Android project structure
-        run: |
-          if [ ! -d "android" ]; then
-            flutter create --org com.sangguk --project-name spark_app .
-          fi
-
-      - name: Build APK
-        run: |
-          flutter pub get
-          flutter build apk --release
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: spark-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+                                                                        - name: Set up Flutter
+                                                                                uses: subosito/flutter-action@v2
+                                                                                        with:
+                                                                                                  flutter-version: '3.24.0'
+                                                                                                            channel: 'stable'
+                                                                                                            
+                                                                                                                  - name: Generate Android project structure and fix Kotlin version
+                                                                                                                          run: |
+                                                                                                                                    if [ ! -d "android" ]; then
+                                                                                                                                                flutter create --org com.sangguk --project-name spark_app .
+                                                                                                                                                          fi
+                                                                                                                                                                    if [ -f "android/build.gradle" ]; then
+                                                                                                                                                                                sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.9.24"/' android/build.gradle
+                                                                                                                                                                                          fi
+                                                                                                                                                                                                    if [ -f "android/settings.gradle" ]; then
+                                                                                                                                                                                                                sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "1.9.24"/' android/settings.gradle
+                                                                                                                                                                                                                          fi
+                                                                                                                                                                                                                                    echo "android.useAndroidX=true" >> android/gradle.properties
+                                                                                                                                                                                                                                              echo "android.enableJetifier=true" >> android/gradle.properties
+                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                    - name: Build APK
+                                                                                                                                                                                                                                                            run: |
+                                                                                                                                                                                                                                                                      flutter pub get
+                                                                                                                                                                                                                                                                                flutter build apk --release
+                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                      - name: Upload APK Artifact
+                                                                                                                                                                                                                                                                                              uses: actions/upload-artifact@v4
+                                                                                                                                                                                                                                                                                                      with:
+                                                                                                                                                                                                                                                                                                                name: spark-release-apk
+                                                                                                                                                                                                                                                                                                                          path: build/app/outputs/flutter-apk/app-release.apk
+                                                                                                                                                                                                                                                                                                                          
