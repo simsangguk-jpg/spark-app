@@ -24,11 +24,12 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
-      - name: Generate Android project structure
+      - name: Generate Android project and Widget files
         run: |
           if [ ! -d "android" ]; then
             flutter create --org com.sangguk --project-name spark_app .
           fi
+          
           if [ -f "android/build.gradle" ]; then
             sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.9.24"/' android/build.gradle
           fi
@@ -37,6 +38,27 @@ jobs:
           fi
           echo "android.useAndroidX=true" >> android/gradle.properties
           echo "android.enableJetifier=true" >> android/gradle.properties
+
+          python3 -c "
+          import os
+          L = chr(60)
+          R = chr(62)
+          os.makedirs('android/app/src/main/res/xml', exist_ok=True)
+          os.makedirs('android/app/src/main/res/layout', exist_ok=True)
+          os.makedirs('android/app/src/main/kotlin/com/sangguk/spark_app', exist_ok=True)
+          with open('android/app/src/main/res/xml/spark_widget_info.xml', 'w') as f:
+              f.write(L + '?xml version=\"1.0\" encoding=\"utf-8\"?' + R + '\n' + L + 'appwidget-provider xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:minWidth=\"180dp\"\n    android:minHeight=\"110dp\"\n    android:updatePeriodMillis=\"86400000\"\n    android:initialLayout=\"@layout/spark_widget\"\n    android:resizeMode=\"horizontal|vertical\"\n    android:widgetCategory=\"home_screen\" /' + R)
+          with open('android/app/src/main/res/layout/spark_widget.xml', 'w') as f:
+              f.write(L + '?xml version=\"1.0\" encoding=\"utf-8\"?' + R + '\n' + L + 'LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:orientation=\"vertical\"\n    android:background=\"#0D0D0D\"\n    android:padding=\"16dp\"' + R + '\n    ' + L + 'TextView\n        android:id=\"@+id/widget_title\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"지금 시작하는 게 가장 빠르다.\"\n        android:textColor=\"#00FF88\"\n        android:textSize=\"18sp\"\n        android:textStyle=\"bold\" /' + R + '\n    ' + L + 'TextView\n        android:id=\"@+id/widget_sub\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:layout_marginTop=\"8dp\"\n        android:text=\"현재에 안주하지 마라.\"\n        android:textColor=\"#CCCCCC\"\n        android:textSize=\"13sp\" /' + R + '\n' + L + '/LinearLayout' + R)
+          with open('android/app/src/main/kotlin/com/sangguk/spark_app/SparkWidgetProvider.kt', 'w') as f:
+              f.write('package com.sangguk.spark_app\n\nimport android.appwidget.AppWidgetManager\nimport android.content.Context\nimport android.widget.RemoteViews\nimport es.antonborri.home_widget.HomeWidgetProvider\n\nclass SparkWidgetProvider : HomeWidgetProvider() {\n    override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray, widgetData: android.content.SharedPreferences) {\n        appWidgetIds.forEach { widgetId ->\n            val views = RemoteViews(context.packageName, R.layout.spark_widget).apply {\n                val title = widgetData.getString(\"quote_text\", \"지금 시작하는 게 가장 빠르다.\")\n                val sub = widgetData.getString(\"quote_sub\", \"현재에 안주하지 마라.\")\n                setTextViewText(R.id.widget_title, title)\n                setTextViewText(R.id.widget_sub, sub)\n            }\n            appWidgetManager.updateAppWidget(widgetId, views)\n        }\n    }\n}')
+          with open('android/app/src/main/AndroidManifest.xml', 'r') as f:
+              c = f.read()
+          rcv = '        ' + L + 'receiver android:name=\".SparkWidgetProvider\" android:exported=\"true\"' + R + '\n            ' + L + 'intent-filter' + R + '\n                ' + L + 'action android:name=\"android.appwidget.action.APPWIDGET_UPDATE\" /' + R + '\n            ' + L + '/intent-filter' + R + '\n            ' + L + 'meta-data android:name=\"android.appwidget.provider\" android:resource=\"@xml/spark_widget_info\" /' + R + '\n        ' + L + '/receiver' + R + '\n    ' + L + '/application' + R
+          c = c.replace(L + '/application' + R, rcv)
+          with open('android/app/src/main/AndroidManifest.xml', 'w') as f:
+              f.write(c)
+          "
 
       - name: Build APK
         run: |
