@@ -23,19 +23,19 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
-      - name: Build APK
+      - name: Generate Android project structure
         run: |
-          if [ -f pubspec.yaml ]; then
-            flutter pub get
-            flutter build apk --release
-          else
-            echo "pubspec.yaml not found yet, skipping build test"
+          if [ ! -d "android" ]; then
+            flutter create --org com.sangguk --project-name spark_app .
           fi
 
+      - name: Build APK
+        run: |
+          flutter pub get
+          flutter build apk --release
+
       - name: Upload APK Artifact
-        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: spark-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: ignore
