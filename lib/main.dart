@@ -118,6 +118,39 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
   // 위젯 커스텀 설정 상태
   String _selectedCategory = 'all'; // 'spark', 'famous', 'idiom', 'custom', 'all'
   String _selectedColor = '#00FF88';
+  String _colorSpark = '#00FF88';
+  String _colorFamous = '#FFD700';
+  String _colorIdiom = '#00E5FF';
+  String _colorCustom = '#FF007F';
+  String _colorAll = '#00FF88';
+
+  String _colorForCategory(String cat) {
+    switch (cat) {
+      case 'spark': return _colorSpark;
+      case 'famous': return _colorFamous;
+      case 'idiom': return _colorIdiom;
+      case 'custom': return _colorCustom;
+      default: return _colorAll;
+    }
+  }
+
+  void _setColorForCategory(String cat, String hex) {
+    switch (cat) {
+      case 'spark': _colorSpark = hex; break;
+      case 'famous': _colorFamous = hex; break;
+      case 'idiom': _colorIdiom = hex; break;
+      case 'custom': _colorCustom = hex; break;
+      default: _colorAll = hex; break;
+    }
+    _selectedColor = hex;
+  }
+
+  void _onCategoryChanged(String value) {
+    setState(() {
+      _selectedCategory = value;
+      _selectedColor = _colorForCategory(value);
+    });
+  }
   String _selectedTextSize = 'large';
   final TextEditingController _customTextController = TextEditingController();
   final TextEditingController _customSubController = TextEditingController();
@@ -134,6 +167,12 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
     setState(() {
       _selectedCategory = prefs.getString('widget_category') ?? 'all';
       _selectedColor = prefs.getString('widget_color') ?? '#00FF88';
+      _colorSpark = prefs.getString('widget_color_spark') ?? _selectedColor;
+      _colorFamous = prefs.getString('widget_color_famous') ?? _selectedColor;
+      _colorIdiom = prefs.getString('widget_color_idiom') ?? _selectedColor;
+      _colorCustom = prefs.getString('widget_color_custom') ?? _selectedColor;
+      _colorAll = prefs.getString('widget_color_all') ?? _selectedColor;
+      _selectedColor = _colorForCategory(_selectedCategory);
       _selectedTextSize = prefs.getString('widget_text_size') ?? 'large';
       _customTextController.text = prefs.getString('widget_custom_text') ?? '목표를 향해 거침없이 전진하라';
       _customSubController.text = prefs.getString('widget_custom_sub') ?? '나만의 다짐';
@@ -144,6 +183,11 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('widget_category', _selectedCategory);
     await prefs.setString('widget_color', _selectedColor);
+    await prefs.setString('widget_color_spark', _colorSpark);
+    await prefs.setString('widget_color_famous', _colorFamous);
+    await prefs.setString('widget_color_idiom', _colorIdiom);
+    await prefs.setString('widget_color_custom', _colorCustom);
+    await prefs.setString('widget_color_all', _colorAll);
     await prefs.setString('widget_text_size', _selectedTextSize);
     await prefs.setString('widget_custom_text', _customTextController.text.trim());
     await prefs.setString('widget_custom_sub', _customSubController.text.trim());
@@ -419,4 +463,4 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
       ),
     );
   }
-  Widget _buildChoiceChip(String label, String value) {    final isSelected = _selectedCategory == value;    return ChoiceChip(      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),      selected: isSelected,      selectedColor: const Color(0xFF00FF88),      backgroundColor: const Color(0xFF222222),      onSelected: (_) => setState(() => _selectedCategory = value),    );  }  Widget _buildChoiceChipSize(String label, String value) {    final isSelected = _selectedTextSize == value;    return ChoiceChip(      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),      selected: isSelected,      selectedColor: const Color(0xFF00FF88),      backgroundColor: const Color(0xFF222222),      onSelected: (_) => setState(() => _selectedTextSize = value),    );  }  Widget _buildColorCircle(String hex, String name, Color color) {    final isSelected = _selectedColor == hex;    return GestureDetector(      onTap: () => setState(() => _selectedColor = hex),      child: Column(        children: [          Container(            width: 44,            height: 44,            decoration: BoxDecoration(              color: color,              shape: BoxShape.circle,              border: Border.all(                color: isSelected ? Colors.white : Colors.transparent,                width: 3,              ),              boxShadow: isSelected ? [BoxShadow(color: color.withOpacity(0.6), blurRadius: 10, spreadRadius: 2)] : [],            ),          ),          const SizedBox(height: 6),          Text(name, style: TextStyle(color: isSelected ? Colors.white : Colors.grey, fontSize: 11)),        ],      ),    );  }}
+  Widget _buildChoiceChip(String label, String value) {    final isSelected = _selectedCategory == value;    return ChoiceChip(      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),      selected: isSelected,      selectedColor: const Color(0xFF00FF88),      backgroundColor: const Color(0xFF222222),      onSelected: (_) => _onCategoryChanged(value),    );  }  Widget _buildChoiceChipSize(String label, String value) {    final isSelected = _selectedTextSize == value;    return ChoiceChip(      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),      selected: isSelected,      selectedColor: const Color(0xFF00FF88),      backgroundColor: const Color(0xFF222222),      onSelected: (_) => setState(() => _selectedTextSize = value),    );  }  Widget _buildColorCircle(String hex, String name, Color color) {    final isSelected = _selectedColor == hex;    return GestureDetector(      onTap: () => setState(() => _setColorForCategory(_selectedCategory, hex)),      child: Column(        children: [          Container(            width: 44,            height: 44,            decoration: BoxDecoration(              color: color,              shape: BoxShape.circle,              border: Border.all(                color: isSelected ? Colors.white : Colors.transparent,                width: 3,              ),              boxShadow: isSelected ? [BoxShadow(color: color.withOpacity(0.6), blurRadius: 10, spreadRadius: 2)] : [],            ),          ),          const SizedBox(height: 6),          Text(name, style: TextStyle(color: isSelected ? Colors.white : Colors.grey, fontSize: 11)),        ],      ),    );  }}
