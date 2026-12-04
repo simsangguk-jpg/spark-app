@@ -382,7 +382,6 @@ jobs:
               bg = f.read()
 
           signing_block = "    signingConfigs {\n        release {\n            keyAlias 'sparkkey'\n            keyPassword 'sparkpass123'\n            storeFile file('spark_release.keystore')\n            storePassword 'sparkpass123'\n        }\n    }\n"
-"
           if 'buildTypes {' in bg and 'signingConfigs' not in bg:
               bg = bg.replace('buildTypes {', signing_block + "    buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }")
 
