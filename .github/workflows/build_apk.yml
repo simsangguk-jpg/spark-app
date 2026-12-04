@@ -40,8 +40,7 @@ jobs:
           echo "android.enableJetifier=true" >> android/gradle.properties
 
           # 고정 릴리즈 서명 키스토어 생성 (덮어쓰기 업데이트 보장)
-          mkdir -p ~/.android
-          keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          keytool -genkeypair -v -keystore android/app/spark_release.keystore -storepass sparkpass123 -alias sparkkey -keypass sparkpass123 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Spark App,O=Sangguk,C=KR"
 
           cat << 'PYEOF' > setup_widget.py
           import os
@@ -379,6 +378,26 @@ jobs:
 
           with open('android/app/src/main/AndroidManifest.xml', 'w', encoding='utf-8') as f:
               f.write(c)
+          with open('android/app/build.gradle', 'r', encoding='utf-8') as f:
+              bg = f.read()
+
+          signing_block = "    signingConfigs {
+        release {
+            keyAlias 'sparkkey'
+            keyPassword 'sparkpass123'
+            storeFile file('spark_release.keystore')
+            storePassword 'sparkpass123'
+        }
+    }
+"
+          if 'buildTypes {' in bg and 'signingConfigs' not in bg:
+              bg = bg.replace('buildTypes {', signing_block + "    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+        }")
+
+          with open('android/app/build.gradle', 'w', encoding='utf-8') as f:
+              f.write(bg)
           PYEOF
           python3 setup_widget.py
 
