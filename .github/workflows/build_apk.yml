@@ -306,6 +306,7 @@ jobs:
 
       - name: Build APK
         run: |
+          flutter pub add shared_preferences
           flutter pub get
           flutter build apk --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}
 
