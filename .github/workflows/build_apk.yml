@@ -178,27 +178,46 @@ jobs:
                   )
               }
 
+              // 고유 카테고리 격리: 각 Provider는 자신의 defaultCategory만 사용한다.
+              // 앱에서 선택한 전역 카테고리(flutter.widget_category)는 절대 보지 않는다.
               private fun getQuoteList(context: Context): Array<Pair<String, String>> {
-                  val flutterPrefs = context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE)
-                  val category = flutterPrefs.getString("flutter.widget_category", defaultCategory) ?: defaultCategory
-                  return when (category) {
+                  return when (defaultCategory) {
                       "spark" -> sparkQuotes
                       "famous" -> famousQuotes
                       "idiom" -> idiomQuotes
-                      else -> sparkQuotes + famousQuotes + idiomQuotes
+                      else -> sparkQuotes
                   }
+              }
+
+              private fun getColorHex(context: Context): String {
+                  val flutterPrefs = context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE)
+                  // 위젯 종류별로 개별 색상 지원. 없으면 기본 widget_color, 최종 기본 네온그린
+                  val key = when (defaultCategory) {
+                      "spark" -> "flutter.widget_color_spark"
+                      "famous" -> "flutter.widget_color_famous"
+                      "idiom" -> "flutter.widget_color_idiom"
+                      else -> "flutter.widget_color"
+                  }
+                  return flutterPrefs.getString(key, null)
+                      ?: flutterPrefs.getString("flutter.widget_color", "#00FF88")
+                      ?: "#00FF88"
+              }
+
+              private fun initialIndex(widgetId: Int, size: Int): Int {
+                  if (size <= 0) return 0
+                  return Math.abs(widgetId.hashCode()) % size
               }
 
               fun updateView(context: Context, appWidgetManager: AppWidgetManager, widgetId: Int) {
                   val quotes = getQuoteList(context)
                   val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
 
-                  // 각 위젯 ID별 고유 인덱스 사용 (독립 동작 보장)
-                  val index = prefs.getInt("quote_idx_$widgetId", widgetId) % quotes.size
+                  // 각 위젯 ID별 고유 시작 인덱스: 설정 변경에도 인덱스는 리셋하지 않는다
+                  val savedIdx = prefs.getInt("quote_idx_$widgetId", -1)
+                  val index = if (savedIdx >= 0) savedIdx % quotes.size else initialIndex(widgetId, quotes.size)
                   val quote = quotes[index]
 
-                  val flutterPrefs = context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE)
-                  val colorHex = flutterPrefs.getString("flutter.widget_color", "#00FF88") ?: "#00FF88"
+                  val colorHex = getColorHex(context)
 
                   val views = RemoteViews(context.packageName, layoutResId).apply {
                       setTextViewText(titleId, quote.first)
@@ -235,7 +254,8 @@ jobs:
                       if (targetWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
                           // 터치한 해당 위젯만 1 증가 (독립 순환)
                           val quotes = getQuoteList(context)
-                          val curIdx = prefs.getInt("quote_idx_$targetWidgetId", targetWidgetId)
+                          val curRaw = prefs.getInt("quote_idx_$targetWidgetId", -1)
+                          val curIdx = if (curRaw >= 0) curRaw % quotes.size else initialIndex(targetWidgetId, quotes.size)
                           val nextIdx = (curIdx + 1) % quotes.size
                           prefs.edit().putInt("quote_idx_$targetWidgetId", nextIdx).apply()
                           updateView(context, appWidgetManager, targetWidgetId)
@@ -258,11 +278,8 @@ jobs:
                   widgetData: android.content.SharedPreferences
               ) {
                   val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-                  val quotes = getQuoteList(context)
+                  // 전체/주기적 갱신: quote_idx를 건드리지 않고 UI만 다시 그린다
                   appWidgetIds.forEach { widgetId ->
-                      val curIdx = prefs.getInt("quote_idx_$widgetId", widgetId)
-                      val nextIdx = (curIdx + 1) % quotes.size
-                      prefs.edit().putInt("quote_idx_$widgetId", nextIdx).apply()
                       updateView(context, appWidgetManager, widgetId)
                   }
               }
