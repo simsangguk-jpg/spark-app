@@ -391,10 +391,7 @@ jobs:
     }
 "
           if 'buildTypes {' in bg and 'signingConfigs' not in bg:
-              bg = bg.replace('buildTypes {', signing_block + "    buildTypes {
-        release {
-            signingConfig signingConfigs.release
-        }")
+              bg = bg.replace('buildTypes {', signing_block + "    buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }")
 
           with open('android/app/build.gradle', 'w', encoding='utf-8') as f:
               f.write(bg)
