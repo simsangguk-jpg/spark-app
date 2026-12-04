@@ -39,21 +39,22 @@ jobs:
           echo "android.useAndroidX=true" >> android/gradle.properties
           echo "android.enableJetifier=true" >> android/gradle.properties
 
-          python3 -c "
+          cat << 'PYEOF' > setup_widget.py
           import os
           L = chr(60)
           R = chr(62)
+
           os.makedirs('android/app/src/main/res/xml', exist_ok=True)
           os.makedirs('android/app/src/main/res/layout', exist_ok=True)
           os.makedirs('android/app/src/main/kotlin/com/sangguk/spark_app', exist_ok=True)
-          with open('android/app/src/main/res/xml/spark_widget_info.xml', 'w') as f:
+
+          with open('android/app/src/main/res/xml/spark_widget_info.xml', 'w', encoding='utf-8') as f:
               f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"\n    android:minWidth="180dp"\n    android:minHeight="110dp"\n    android:targetCellWidth="3"\n    android:targetCellHeight="2"\n    android:updatePeriodMillis="86400000"\n    android:initialLayout="@layout/spark_widget"\n    android:resizeMode="horizontal|vertical"\n    android:widgetCategory="home_screen" /' + R)
 
-          with open('android/app/src/main/res/layout/spark_widget.xml', 'w') as f:
+          with open('android/app/src/main/res/layout/spark_widget.xml', 'w', encoding='utf-8') as f:
               f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#0D0D0D"\n    android:padding="20dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="22sp"\n        android:textStyle="bold" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="10dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#B0B0B0"\n        android:textSize="14sp" /' + R + '\n' + L + '/LinearLayout' + R)
 
-          with open('android/app/src/main/kotlin/com/sangguk/spark_app/SparkWidgetProvider.kt', 'w') as f:
-              f.write('''package com.sangguk.spark_app
+          kt_code = '''package com.sangguk.spark_app
 
           import android.app.PendingIntent
           import android.appwidget.AppWidgetManager
@@ -142,16 +143,21 @@ jobs:
                       updateView(context, appWidgetManager, widgetId, currentIdx)
                   }
               }
-          }''')
+          }'''
+          with open('android/app/src/main/kotlin/com/sangguk/spark_app/SparkWidgetProvider.kt', 'w', encoding='utf-8') as f:
+              f.write(kt_code)
 
-          with open('android/app/src/main/AndroidManifest.xml', 'r') as f:
+          with open('android/app/src/main/AndroidManifest.xml', 'r', encoding='utf-8') as f:
               c = f.read()
+
           c = c.replace('android:label="spark_app"', 'android:label="오늘의 명언"')
           rcv = '        ' + L + 'receiver android:name="com.sangguk.spark_app.SparkWidgetProvider" android:label="오늘의 명언" android:exported="true"' + R + '\n            ' + L + 'intent-filter' + R + '\n                ' + L + 'action android:name="android.appwidget.action.APPWIDGET_UPDATE" /' + R + '\n                ' + L + 'action android:name="com.sangguk.spark_app.ACTION_NEXT_QUOTE" /' + R + '\n            ' + L + '/intent-filter' + R + '\n            ' + L + 'meta-data android:name="android.appwidget.provider" android:resource="@xml/spark_widget_info" /' + R + '\n        ' + L + '/receiver' + R + '\n    ' + L + '/application' + R
           c = c.replace(L + '/application' + R, rcv)
-          with open('android/app/src/main/AndroidManifest.xml', 'w') as f:
+
+          with open('android/app/src/main/AndroidManifest.xml', 'w', encoding='utf-8') as f:
               f.write(c)
-          "
+          PYEOF
+          python3 setup_widget.py
 
       - name: Build APK
         run: |
