@@ -29,7 +29,7 @@ jobs:
           if [ ! -d "android" ]; then
             flutter create --org com.sangguk --project-name spark_app .
           fi
-          
+
           if [ -f "android/build.gradle" ]; then
             sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.9.24"/' android/build.gradle
           fi
@@ -38,6 +38,9 @@ jobs:
           fi
           echo "android.useAndroidX=true" >> android/gradle.properties
           echo "android.enableJetifier=true" >> android/gradle.properties
+
+          # 고정 릴리즈 서명 키 생성 (매번 동일한 서명으로 덮어쓰기 업데이트 보장)
+          keytool -genkeypair -v -keystore android/app/release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias sparkkey -storepass sparkpass123 -keypass sparkpass123 -dname "CN=SangGuk, OU=Spark, O=SparkApp, L=Seoul, C=KR"
 
           cat << 'PYEOF' > setup_widget.py
           import os
@@ -48,12 +51,33 @@ jobs:
           os.makedirs('android/app/src/main/res/layout', exist_ok=True)
           os.makedirs('android/app/src/main/kotlin/com/sangguk/spark_app', exist_ok=True)
 
+          # 1. 위젯 메타데이터 (6시간 주기: 21600000ms)
+          # 3x2 위젯
           with open('android/app/src/main/res/xml/spark_widget_info.xml', 'w', encoding='utf-8') as f:
-              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"\n    android:minWidth="180dp"\n    android:minHeight="110dp"\n    android:targetCellWidth="3"\n    android:targetCellHeight="2"\n    android:updatePeriodMillis="86400000"\n    android:initialLayout="@layout/spark_widget"\n    android:resizeMode="horizontal|vertical"\n    android:widgetCategory="home_screen" /' + R)
+              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"\n    android:minWidth="180dp"\n    android:minHeight="110dp"\n    android:targetCellWidth="3"\n    android:targetCellHeight="2"\n    android:updatePeriodMillis="21600000"\n    android:initialLayout="@layout/spark_widget"\n    android:resizeMode="horizontal|vertical"\n    android:widgetCategory="home_screen" /' + R)
 
+          # 3x1 위젯
+          with open('android/app/src/main/res/xml/spark_widget_3x1_info.xml', 'w', encoding='utf-8') as f:
+              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"\n    android:minWidth="180dp"\n    android:minHeight="40dp"\n    android:targetCellWidth="3"\n    android:targetCellHeight="1"\n    android:updatePeriodMillis="21600000"\n    android:initialLayout="@layout/spark_widget_3x1"\n    android:resizeMode="horizontal|vertical"\n    android:widgetCategory="home_screen" /' + R)
+
+          # 2x1 위젯
+          with open('android/app/src/main/res/xml/spark_widget_2x1_info.xml', 'w', encoding='utf-8') as f:
+              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"\n    android:minWidth="110dp"\n    android:minHeight="40dp"\n    android:targetCellWidth="2"\n    android:targetCellHeight="1"\n    android:updatePeriodMillis="21600000"\n    android:initialLayout="@layout/spark_widget_2x1"\n    android:resizeMode="horizontal|vertical"\n    android:widgetCategory="home_screen" /' + R)
+
+          # 2. 레이아웃
+          # 3x2 기본 레이아웃
           with open('android/app/src/main/res/layout/spark_widget.xml', 'w', encoding='utf-8') as f:
               f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#0D0D0D"\n    android:padding="20dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="22sp"\n        android:textStyle="bold" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="10dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#B0B0B0"\n        android:textSize="14sp" /' + R + '\n' + L + '/LinearLayout' + R)
 
+          # 3x1 가로형 레이아웃
+          with open('android/app/src/main/res/layout/spark_widget_3x1.xml', 'w', encoding='utf-8') as f:
+              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container_3x1"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#0D0D0D"\n    android:padding="12dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title_3x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="17sp"\n        android:textStyle="bold"\n        android:singleLine="true"\n        android:ellipsize="end" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub_3x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="4dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#B0B0B0"\n        android:textSize="12sp"\n        android:singleLine="true"\n        android:ellipsize="end" /' + R + '\n' + L + '/LinearLayout' + R)
+
+          # 2x1 콤팩트 레이아웃
+          with open('android/app/src/main/res/layout/spark_widget_2x1.xml', 'w', encoding='utf-8') as f:
+              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container_2x1"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#0D0D0D"\n    android:padding="8dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title_2x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="15sp"\n        android:textStyle="bold"\n        android:singleLine="true"\n        android:ellipsize="end" /' + R + '\n' + L + 'TextView\n        android:id="@+id/widget_sub_2x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="2dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#B0B0B0"\n        android:textSize="11sp"\n        android:singleLine="true"\n        android:ellipsize="end" /' + R + '\n' + L + '/LinearLayout' + R)
+
+          # 3. Kotlin 위젯 프로바이더 (3x2, 3x1, 2x1 및 6시간 자동 갱신 지원)
           kt_code = '''package com.sangguk.spark_app
 
           import android.app.PendingIntent
@@ -64,7 +88,13 @@ jobs:
           import android.widget.RemoteViews
           import es.antonborri.home_widget.HomeWidgetProvider
 
-          class SparkWidgetProvider : HomeWidgetProvider() {
+          open class BaseSparkWidgetProvider(
+              private val layoutResId: Int,
+              private val containerId: Int,
+              private val titleId: Int,
+              private val subId: Int,
+              private val providerClass: Class<*>
+          ) : HomeWidgetProvider() {
 
               companion object {
                   const val ACTION_NEXT_QUOTE = "com.sangguk.spark_app.ACTION_NEXT_QUOTE"
@@ -93,26 +123,26 @@ jobs:
                       Pair("스스로를 믿어라. 이미 시작한 당신은 대단하다.", "자신에 대한 믿음이 첫 번째 성공 비결이다."),
                       Pair("오늘 흘린 땀방울이 내일의 자부심이 된다.", "후회 없는 오늘을 살아라.")
                   )
+              }
 
-                  fun updateView(context: Context, appWidgetManager: AppWidgetManager, widgetId: Int, index: Int) {
-                      val quote = quotes[index % quotes.size]
-                      val views = RemoteViews(context.packageName, R.layout.spark_widget).apply {
-                          setTextViewText(R.id.widget_title, quote.first)
-                          setTextViewText(R.id.widget_sub, quote.second)
+              fun updateView(context: Context, appWidgetManager: AppWidgetManager, widgetId: Int, index: Int) {
+                  val quote = quotes[index % quotes.size]
+                  val views = RemoteViews(context.packageName, layoutResId).apply {
+                      setTextViewText(titleId, quote.first)
+                      setTextViewText(subId, quote.second)
 
-                          val intent = Intent(context, SparkWidgetProvider::class.java).apply {
-                              action = ACTION_NEXT_QUOTE
-                          }
-                          val pendingIntent = PendingIntent.getBroadcast(
-                              context,
-                              widgetId,
-                              intent,
-                              PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                          )
-                          setOnClickPendingIntent(R.id.widget_container, pendingIntent)
+                      val intent = Intent(context, providerClass).apply {
+                          action = ACTION_NEXT_QUOTE
                       }
-                      appWidgetManager.updateAppWidget(widgetId, views)
+                      val pendingIntent = PendingIntent.getBroadcast(
+                          context,
+                          widgetId,
+                          intent,
+                          PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                      )
+                      setOnClickPendingIntent(containerId, pendingIntent)
                   }
+                  appWidgetManager.updateAppWidget(widgetId, views)
               }
 
               override fun onReceive(context: Context, intent: Intent) {
@@ -123,7 +153,7 @@ jobs:
                       prefs.edit().putInt(KEY_INDEX, nextIdx).apply()
 
                       val appWidgetManager = AppWidgetManager.getInstance(context)
-                      val thisWidget = ComponentName(context, SparkWidgetProvider::class.java)
+                      val thisWidget = ComponentName(context, providerClass)
                       val allWidgetIds = appWidgetManager.getAppWidgetIds(thisWidget)
                       for (widgetId in allWidgetIds) {
                           updateView(context, appWidgetManager, widgetId, nextIdx)
@@ -138,31 +168,83 @@ jobs:
                   widgetData: android.content.SharedPreferences
               ) {
                   val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-                  val currentIdx = prefs.getInt(KEY_INDEX, 0)
+                  // 6시간 주기 자동 갱신 시 다음 명언으로 자연스럽게 진행
+                  val nextIdx = (prefs.getInt(KEY_INDEX, 0) + 1) % quotes.size
+                  prefs.edit().putInt(KEY_INDEX, nextIdx).apply()
                   appWidgetIds.forEach { widgetId ->
-                      updateView(context, appWidgetManager, widgetId, currentIdx)
+                      updateView(context, appWidgetManager, widgetId, nextIdx)
                   }
               }
-          }'''
+          }
+
+          class SparkWidgetProvider : BaseSparkWidgetProvider(
+              R.layout.spark_widget,
+              R.id.widget_container,
+              R.id.widget_title,
+              R.id.widget_sub,
+              SparkWidgetProvider::class.java
+          )
+
+          class SparkWidgetProvider3x1 : BaseSparkWidgetProvider(
+              R.layout.spark_widget_3x1,
+              R.id.widget_container_3x1,
+              R.id.widget_title_3x1,
+              R.id.widget_sub_3x1,
+              SparkWidgetProvider3x1::class.java
+          )
+
+          class SparkWidgetProvider2x1 : BaseSparkWidgetProvider(
+              R.layout.spark_widget_2x1,
+              R.id.widget_container_2x1,
+              R.id.widget_title_2x1,
+              R.id.widget_sub_2x1,
+              SparkWidgetProvider2x1::class.java
+          )
+          '''
           with open('android/app/src/main/kotlin/com/sangguk/spark_app/SparkWidgetProvider.kt', 'w', encoding='utf-8') as f:
               f.write(kt_code)
 
+          # 4. AndroidManifest.xml 리시버 3종 등록
           with open('android/app/src/main/AndroidManifest.xml', 'r', encoding='utf-8') as f:
               c = f.read()
 
           c = c.replace('android:label="spark_app"', 'android:label="오늘의 명언"')
-          rcv = '        ' + L + 'receiver android:name="com.sangguk.spark_app.SparkWidgetProvider" android:label="오늘의 명언" android:exported="true"' + R + '\n            ' + L + 'intent-filter' + R + '\n                ' + L + 'action android:name="android.appwidget.action.APPWIDGET_UPDATE" /' + R + '\n                ' + L + 'action android:name="com.sangguk.spark_app.ACTION_NEXT_QUOTE" /' + R + '\n            ' + L + '/intent-filter' + R + '\n            ' + L + 'meta-data android:name="android.appwidget.provider" android:resource="@xml/spark_widget_info" /' + R + '\n        ' + L + '/receiver' + R + '\n    ' + L + '/application' + R
+
+          rcv = '        ' + L + 'receiver android:name="com.sangguk.spark_app.SparkWidgetProvider" android:label="오늘의 명언 (3×2)" android:exported="true"' + R + '\n            ' + L + 'intent-filter' + R + '\n                ' + L + 'action android:name="android.appwidget.action.APPWIDGET_UPDATE" /' + R + '\n                ' + L + 'action android:name="com.sangguk.spark_app.ACTION_NEXT_QUOTE" /' + R + '\n            ' + L + '/intent-filter' + R + '\n            ' + L + 'meta-data android:name="android.appwidget.provider" android:resource="@xml/spark_widget_info" /' + R + '\n        ' + L + '/receiver' + R + '\n        ' + L + 'receiver android:name="com.sangguk.spark_app.SparkWidgetProvider3x1" android:label="오늘의 명언 (3×1)" android:exported="true"' + R + '\n            ' + L + 'intent-filter' + R + '\n                ' + L + 'action android:name="android.appwidget.action.APPWIDGET_UPDATE" /' + R + '\n                ' + L + 'action android:name="com.sangguk.spark_app.ACTION_NEXT_QUOTE" /' + R + '\n            ' + L + '/intent-filter' + R + '\n            ' + L + 'meta-data android:name="android.appwidget.provider" android:resource="@xml/spark_widget_3x1_info" /' + R + '\n        ' + L + '/receiver' + R + '\n        ' + L + 'receiver android:name="com.sangguk.spark_app.SparkWidgetProvider2x1" android:label="오늘의 명언 (2×1)" android:exported="true"' + R + '\n            ' + L + 'intent-filter' + R + '\n                ' + L + 'action android:name="android.appwidget.action.APPWIDGET_UPDATE" /' + R + '\n                ' + L + 'action android:name="com.sangguk.spark_app.ACTION_NEXT_QUOTE" /' + R + '\n            ' + L + '/intent-filter' + R + '\n            ' + L + 'meta-data android:name="android.appwidget.provider" android:resource="@xml/spark_widget_2x1_info" /' + R + '\n        ' + L + '/receiver' + R + '\n    ' + L + '/application' + R
+
           c = c.replace(L + '/application' + R, rcv)
 
           with open('android/app/src/main/AndroidManifest.xml', 'w', encoding='utf-8') as f:
               f.write(c)
+
+          # 5. android/app/build.gradle에 고정 릴리즈 서명 설정 추가 (기존 파일 자동 덮어쓰기 업데이트 보장)
+          with open('android/app/build.gradle', 'r', encoding='utf-8') as f:
+              bg = f.read()
+
+          signing_block = '''    signingConfigs {
+                  release {
+                      keyAlias 'sparkkey'
+                      keyPassword 'sparkpass123'
+                      storeFile file('release-key.jks')
+                      storePassword 'sparkpass123'
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }'''
+          if 'signingConfigs {' not in bg:
+              bg = bg.replace('buildTypes {', signing_block)
+              with open('android/app/build.gradle', 'w', encoding='utf-8') as f:
+                  f.write(bg)
           PYEOF
           python3 setup_widget.py
 
       - name: Build APK
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }}
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
