@@ -39,8 +39,9 @@ jobs:
           echo "android.useAndroidX=true" >> android/gradle.properties
           echo "android.enableJetifier=true" >> android/gradle.properties
 
-          # 고정 릴리즈 서명 키 생성 (매번 동일한 서명으로 덮어쓰기 업데이트 보장)
-          keytool -genkeypair -v -keystore android/app/release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias sparkkey -storepass sparkpass123 -keypass sparkpass123 -dname "CN=SangGuk, OU=Spark, O=SparkApp, L=Seoul, C=KR"
+          # 고정 디버그 키스토어 생성 (매번 동일한 서명키로 덮어쓰기 업데이트 보장)
+          mkdir -p ~/.android
+          keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
           cat << 'PYEOF' > setup_widget.py
           import os
@@ -217,27 +218,6 @@ jobs:
           with open('android/app/src/main/AndroidManifest.xml', 'w', encoding='utf-8') as f:
               f.write(c)
 
-          # 5. android/app/build.gradle에 고정 릴리즈 서명 설정 추가 (기존 파일 자동 덮어쓰기 업데이트 보장)
-          with open('android/app/build.gradle', 'r', encoding='utf-8') as f:
-              bg = f.read()
-
-          signing_block = '''    signingConfigs {
-                  release {
-                      keyAlias 'sparkkey'
-                      keyPassword 'sparkpass123'
-                      storeFile file('release-key.jks')
-                      storePassword 'sparkpass123'
-                  }
-              }
-              buildTypes {
-                  release {
-                      signingConfig signingConfigs.release
-                  }
-              }'''
-          if 'signingConfigs {' not in bg:
-              bg = bg.replace('buildTypes {', signing_block)
-              with open('android/app/build.gradle', 'w', encoding='utf-8') as f:
-                  f.write(bg)
           PYEOF
           python3 setup_widget.py
 
