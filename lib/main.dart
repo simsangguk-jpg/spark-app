@@ -26,16 +26,16 @@ class SparkApp extends StatelessWidget {
     );
   }
 }
-
 class QuoteItem {
   final String text;
   final String author;
-  final String category;
+  final String category; // 'spark', 'famous', 'idiom'
 
   const QuoteItem({required this.text, required this.author, required this.category});
 }
 
 const List<QuoteItem> allQuotes = [
+  // 행동 자극 문장 20선
   QuoteItem(text: "지금 시작하는 게 가장 빠르다.", author: "현재에 안주하지 마라", category: "spark"),
   QuoteItem(text: "시작이 반이다. 나머지는 끈기다.", author: "망설이는 순간 시간은 흐른다", category: "spark"),
   QuoteItem(text: "위대한 일은 작은 시작에서 비롯된다.", author: "오늘의 한 걸음이 내일을 바꾼다", category: "spark"),
@@ -56,6 +56,7 @@ const List<QuoteItem> allQuotes = [
   QuoteItem(text: "어려움 속에 기회가 숨어 있다.", author: "장애물을 디딤돌로 삼아라", category: "spark"),
   QuoteItem(text: "스스로를 믿어라. 이미 시작한 당신은 대단하다.", author: "자신에 대한 믿음이 첫 번째 성공 비결이다", category: "spark"),
   QuoteItem(text: "오늘 흘린 땀방울이 내일의 자부심이 된다.", author: "후회 없는 오늘을 살아라", category: "spark"),
+  // 유명인 명언 25선
   QuoteItem(text: "단순함이 궁극의 정교함이다.", author: "레오나르도 다빈치", category: "famous"),
   QuoteItem(text: "여정 그 자체가 보상이다.", author: "스티브 잡스", category: "famous"),
   QuoteItem(text: "지옥을 걷고 있다면, 계속 전진하라.", author: "윈스턴 처칠", category: "famous"),
@@ -68,7 +69,7 @@ const List<QuoteItem> allQuotes = [
   QuoteItem(text: "위험을 감수하지 않는 것이 가장 큰 위험이다.", author: "마크 저커버그", category: "famous"),
   QuoteItem(text: "우리가 두려워해야 할 유일한 것은 두려움 그 자체다.", author: "프랭클린 루스벨트", category: "famous"),
   QuoteItem(text: "인생의 위대한 목표는 지식이 아니라 행동이다.", author: "토머스 헉슬리", category: "famous"),
-  QuoteItem(text: "잠자는 동안에도 돈이 들어오는 방법을 찾지 못하면 죽을 때까지 일해야 한다.", author: "워런 버핏", category: "famous"),
+  QuoteItem(text: "잠자는 동안에도 돈이 들어오는 방법을 찾지 못하면 평생 일해야 한다.", author: "워런 버핏", category: "famous"),
   QuoteItem(text: "행동은 모든 성공의 가장 기본적인 열쇠다.", author: "파블로 피카소", category: "famous"),
   QuoteItem(text: "남의 시선에 갇혀 당신의 소중한 인생을 낭비하지 마라.", author: "스티브 잡스", category: "famous"),
   QuoteItem(text: "시작하기 위해 위대해질 필요는 없지만, 위대해지려면 시작해야 한다.", author: "레스 브라운", category: "famous"),
@@ -79,10 +80,30 @@ const List<QuoteItem> allQuotes = [
   QuoteItem(text: "오늘 할 수 있는 일을 내일로 미루지 마라.", author: "벤자민 프랭클린", category: "famous"),
   QuoteItem(text: "도전은 삶을 흥미롭게 만들고, 극복은 삶을 의미 있게 만든다.", author: "조슈아 마린", category: "famous"),
   QuoteItem(text: "승자는 결코 멈추지 않고, 멈춘 자는 결코 승리하지 못한다.", author: "나폴레온 힐", category: "famous"),
-  QuoteItem(text: "세상은 당신이 생각하는 것보다 당신의 행동에 훨씬 정직하게 반응한다.", author: "오프라 윈프리", category: "famous"),
+  QuoteItem(text: "세상은 당신의 행동에 정직하게 반응한다.", author: "오프라 윈프리", category: "famous"),
   QuoteItem(text: "가장 큰 위험은 아무런 행동도 취하지 않는 것이다.", author: "제프 베이조스", category: "famous"),
+  // 사자성어 20선
+  QuoteItem(text: "백절불굴 (百折不屈)", author: "백 번 꺾여도 굴하지 않는다", category: "idiom"),
+  QuoteItem(text: "우공이산 (愚公移山)", author: "쉬지 않고 꾸준히 하면 결국 산도 옮긴다", category: "idiom"),
+  QuoteItem(text: "초지일관 (初志一貫)", author: "처음 먹은 뜻을 끝까지 밀고 나간다", category: "idiom"),
+  QuoteItem(text: "마부작침 (磨斧作針)", author: "도끼를 갈아 바늘을 만든다", category: "idiom"),
+  QuoteItem(text: "대기만성 (大器晩成)", author: "큰 그릇은 늦게 이루어진다", category: "idiom"),
+  QuoteItem(text: "고진감래 (苦盡甘來)", author: "쓴 고통이 다하면 단 성공이 온다", category: "idiom"),
+  QuoteItem(text: "일체유심조 (一切唯心造)", author: "모든 것은 오직 마음먹기에 달렸다", category: "idiom"),
+  QuoteItem(text: "분골쇄신 (粉骨碎身)", author: "전력을 다해 목표를 향해 나아간다", category: "idiom"),
+  QuoteItem(text: "전화위복 (轉禍爲福)", author: "어려움을 바꾸어 오히려 복으로 만든다", category: "idiom"),
+  QuoteItem(text: "수적석천 (水滴石穿)", author: "작은 물방울이 모여 바위를 뚫는다", category: "idiom"),
+  QuoteItem(text: "파부침주 (破釜沈舟)", author: "배수의 진을 치고 전진한다", category: "idiom"),
+  QuoteItem(text: "적소성대 (積小成大)", author: "작은 노력을 쌓아 위대한 결과를 만든다", category: "idiom"),
+  QuoteItem(text: "파죽지세 (破竹之勢)", author: "대나무를 쪼개듯 거침없이 돌파한다", category: "idiom"),
+  QuoteItem(text: "자강불식 (自强不息)", author: "스스로 힘쓰고 쉬지 않고 정진한다", category: "idiom"),
+  QuoteItem(text: "일신우일신 (日新又日新)", author: "날마다 새로워지고 또 새로워진다", category: "idiom"),
+  QuoteItem(text: "호연지기 (浩然之氣)", author: "세상을 품는 넓고 큰 기상", category: "idiom"),
+  QuoteItem(text: "주경야독 (晝耕夜讀)", author: "끊임없이 배우고 성장한다", category: "idiom"),
+  QuoteItem(text: "유비무환 (有備無患)", author: "미리 준비되어 있으면 근심이 없다", category: "idiom"),
+  QuoteItem(text: "견인불발 (堅忍不拔)", author: "굳세게 참아 뜻을 굽히지 않는다", category: "idiom"),
+  QuoteItem(text: "유지경성 (有志竟成)", author: "뜻이 있는 자는 반드시 뜻을 이룬다", category: "idiom"),
 ];
-
 class MainStudioScreen extends StatefulWidget {
   const MainStudioScreen({super.key});
 
@@ -93,9 +114,13 @@ class MainStudioScreen extends StatefulWidget {
 class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int _currentQuoteIndex = 0;
-  String _selectedCategory = 'all';
+
+  // 위젯 커스텀 설정 상태
+  String _selectedCategory = 'all'; // 'spark', 'famous', 'idiom', 'custom', 'all'
   String _selectedColor = '#00FF88';
   String _selectedTextSize = 'large';
+  final TextEditingController _customTextController = TextEditingController();
+  final TextEditingController _customSubController = TextEditingController();
 
   @override
   void initState() {
@@ -110,6 +135,8 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
       _selectedCategory = prefs.getString('widget_category') ?? 'all';
       _selectedColor = prefs.getString('widget_color') ?? '#00FF88';
       _selectedTextSize = prefs.getString('widget_text_size') ?? 'large';
+      _customTextController.text = prefs.getString('widget_custom_text') ?? '목표를 향해 거침없이 전진하라';
+      _customSubController.text = prefs.getString('widget_custom_sub') ?? '나만의 다짐';
     });
   }
 
@@ -118,14 +145,13 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
     await prefs.setString('widget_category', _selectedCategory);
     await prefs.setString('widget_color', _selectedColor);
     await prefs.setString('widget_text_size', _selectedTextSize);
-    const platform = MethodChannel('com.sangguk.spark_app/widget');
-    try {
-      await platform.invokeMethod('updateWidgetSettings');
-    } catch (_) {}
+    await prefs.setString('widget_custom_text', _customTextController.text.trim());
+    await prefs.setString('widget_custom_sub', _customSubController.text.trim());
+
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('🎉 홈 화면 위젯에 맞춤 설정이 성공적으로 적용되었습니다!'),
+          content: Text('🎉 홈 화면 위젯에 맞춤 설정이 성공적으로 저장되었습니다!'),
           backgroundColor: Color(0xFF00FF88),
           behavior: SnackBarBehavior.floating,
         ),
@@ -141,6 +167,8 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
         return Colors.white;
       case '#00E5FF':
         return const Color(0xFF00E5FF);
+      case '#FF007F':
+        return const Color(0xFFFF007F);
       case '#00FF88':
       default:
         return const Color(0xFF00FF88);
@@ -158,15 +186,27 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
         return 22;
     }
   }
-
   @override
   Widget build(BuildContext context) {
-    final filteredQuotes = _selectedCategory == 'all'
-        ? allQuotes
-        : allQuotes.where((q) => q.category == _selectedCategory).toList();
+    List<QuoteItem> filteredQuotes;
+    if (_selectedCategory == 'custom') {
+      filteredQuotes = [
+        QuoteItem(
+          text: _customTextController.text.isNotEmpty ? _customTextController.text : "나만의 멋진 좌우명을 입력하세요",
+          author: _customSubController.text.isNotEmpty ? _customSubController.text : "상국님의 다짐",
+          category: "custom",
+        )
+      ];
+    } else if (_selectedCategory == 'all') {
+      filteredQuotes = allQuotes;
+    } else {
+      filteredQuotes = allQuotes.where((q) => q.category == _selectedCategory).toList();
+    }
+
     final currentQuote = filteredQuotes.isNotEmpty
         ? filteredQuotes[_currentQuoteIndex % filteredQuotes.length]
         : allQuotes[0];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('오늘의 명언', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
@@ -180,16 +220,17 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
           unselectedLabelColor: Colors.grey,
           tabs: const [
             Tab(icon: Icon(Icons.format_quote), text: "명언 감상"),
-            Tab(icon: Icon(Icons.dashboard_customize), text: "위젯 맞춤 설정"),
+            Tab(icon: Icon(Icons.dashboard_customize), text: "위젯 맞춤 스튜디오"),
           ],
         ),
       ),
       body: TabBarView(
         controller: _tabController,
         children: [
+          // 탭 1: 명언 감상 뷰
           Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -241,20 +282,25 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
               ),
             ),
           ),
+          // 탭 2: 위젯 커스텀 설정 뷰
           SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text("📱 위젯 실시간 미리보기", style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                const Text("📱 위젯 반투명 글래스 실시간 미리보기", style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 10),
+                // 반투명 위젯 미리보기 박스 (배경 비침 효과 시뮬레이션)
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0D0D0D),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.white24),
+                    color: Colors.black.withOpacity(0.65),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: Colors.white.withOpacity(0.2), width: 1.2),
+                    boxShadow: [
+                      BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 15, spreadRadius: 2),
+                    ],
                   ),
                   child: Column(
                     children: [
@@ -265,56 +311,91 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
                           color: _getColorFromHex(_selectedColor),
                           fontSize: _getPreviewFontSize(),
                           fontWeight: FontWeight.bold,
+                          height: 1.35,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 10),
                       Text(
                         currentQuote.author,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white60, fontSize: 13),
+                        style: const TextStyle(color: Colors.white70, fontSize: 13),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
-                const Text("1. 위젯에 표시할 문장 종류", style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 8),
-                Row(
+                const SizedBox(height: 26),
+
+                // 1. 문장 종류 선택
+                const Text("1. 위젯 표시 콘텐츠 선택", style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    _buildChoiceChip("전체 랜덤", 'all', _selectedCategory, (v) => setState(() => _selectedCategory = v)),
-                    const SizedBox(width: 8),
-                    _buildChoiceChip("행동 자극 문장", 'spark', _selectedCategory, (v) => setState(() => _selectedCategory = v)),
-                    const SizedBox(width: 8),
-                    _buildChoiceChip("유명인 명언", 'famous', _selectedCategory, (v) => setState(() => _selectedCategory = v)),
+                    _buildChoiceChip("전체 랜덤", 'all'),
+                    _buildChoiceChip("행동 자극", 'spark'),
+                    _buildChoiceChip("유명인 명언", 'famous'),
+                    _buildChoiceChip("사자성어", 'idiom'),
+                    _buildChoiceChip("나만의 문장", 'custom'),
                   ],
                 ),
-                const SizedBox(height: 20),
+                if (_selectedCategory == 'custom') ...[
+                  const SizedBox(height: 14),
+                  TextField(
+                    controller: _customTextController,
+                    decoration: InputDecoration(
+                      labelText: '나만의 문구/좌우명 (예: 반드시 해낸다)',
+                      labelStyle: const TextStyle(color: Colors.white70),
+                      filled: true,
+                      fillColor: const Color(0xFF1E1E1E),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _customSubController,
+                    decoration: InputDecoration(
+                      labelText: '부제목/출처 (예: 상국의 다짐)',
+                      labelStyle: const TextStyle(color: Colors.white70),
+                      filled: true,
+                      fillColor: const Color(0xFF1E1E1E),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ],
+                const SizedBox(height: 22),
+                // 2. 글자 크기 선택
                 const Text("2. 위젯 글자 크기", style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    _buildChoiceChip("보통 (18sp)", 'normal', _selectedTextSize, (v) => setState(() => _selectedTextSize = v)),
-                    const SizedBox(width: 8),
-                    _buildChoiceChip("크게 (22sp)", 'large', _selectedTextSize, (v) => setState(() => _selectedTextSize = v)),
-                    const SizedBox(width: 8),
-                    _buildChoiceChip("아주 크게 (26sp)", 'xlarge', _selectedTextSize, (v) => setState(() => _selectedTextSize = v)),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                const Text("3. 위젯 텍스트 색상", style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    _buildColorCircle('#00FF88', '네온 그린', const Color(0xFF00FF88)),
-                    const SizedBox(width: 12),
-                    _buildColorCircle('#FFD700', '골드 옐로우', const Color(0xFFFFD700)),
-                    const SizedBox(width: 12),
+                    _buildChoiceChipSize("보통 (18sp)", 'normal'),
+                    const SizedBox(width: 8),
+                    _buildChoiceChipSize("크게 (22sp)", 'large'),
+                    const SizedBox(width: 8),
+                    _buildChoiceChipSize("아주 크게 (26sp)", 'xlarge'),
+                  ],
+                ),
+                const SizedBox(height: 22),
+
+                // 3. 색상 선택
+                const Text("3. 위젯 텍스트 네온 컬러", style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _buildColorCircle('#00FF88', '네온그린', const Color(0xFF00FF88)),
+                    _buildColorCircle('#FFD700', '골드', const Color(0xFFFFD700)),
                     _buildColorCircle('#FFFFFF', '화이트', Colors.white),
-                    const SizedBox(width: 12),
-                    _buildColorCircle('#00E5FF', '사이버 블루', const Color(0xFF00E5FF)),
+                    _buildColorCircle('#00E5FF', '사이버블루', const Color(0xFF00E5FF)),
+                    _buildColorCircle('#FF007F', '네온핑크', const Color(0xFFFF007F)),
                   ],
                 ),
                 const SizedBox(height: 32),
+
+                // 적용 버튼
                 SizedBox(
                   width: double.infinity,
                   height: 52,
@@ -325,12 +406,12 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     ),
                     child: const Text(
-                      '홈 화면 위젯에 지금 적용하기',
+                      '위젯 맞춤 설정 저장하기',
                       style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 20),
               ],
             ),
           ),
@@ -338,41 +419,4 @@ class _MainStudioScreenState extends State<MainStudioScreen> with SingleTickerPr
       ),
     );
   }
-
-  Widget _buildChoiceChip(String label, String value, String currentGroup, Function(String) onSelected) {
-    final isSelected = currentGroup == value;
-    return ChoiceChip(
-      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),
-      selected: isSelected,
-      selectedColor: const Color(0xFF00FF88),
-      backgroundColor: const Color(0xFF222222),
-      onSelected: (_) => onSelected(value),
-    );
-  }
-
-  Widget _buildColorCircle(String hex, String name, Color color) {
-    final isSelected = _selectedColor == hex;
-    return GestureDetector(
-      onTap: () => setState(() => _selectedColor = hex),
-      child: Column(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: color,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: isSelected ? Colors.white : Colors.transparent,
-                width: 3,
-              ),
-              boxShadow: isSelected ? [BoxShadow(color: color.withOpacity(0.6), blurRadius: 10, spreadRadius: 2)] : [],
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(name, style: TextStyle(color: isSelected ? Colors.white : Colors.grey, fontSize: 11)),
-        ],
-      ),
-    );
-  }
-}
+  Widget _buildChoiceChip(String label, String value) {    final isSelected = _selectedCategory == value;    return ChoiceChip(      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),      selected: isSelected,      selectedColor: const Color(0xFF00FF88),      backgroundColor: const Color(0xFF222222),      onSelected: (_) => setState(() => _selectedCategory = value),    );  }  Widget _buildChoiceChipSize(String label, String value) {    final isSelected = _selectedTextSize == value;    return ChoiceChip(      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : Colors.white70, fontWeight: FontWeight.bold, fontSize: 13)),      selected: isSelected,      selectedColor: const Color(0xFF00FF88),      backgroundColor: const Color(0xFF222222),      onSelected: (_) => setState(() => _selectedTextSize = value),    );  }  Widget _buildColorCircle(String hex, String name, Color color) {    final isSelected = _selectedColor == hex;    return GestureDetector(      onTap: () => setState(() => _selectedColor = hex),      child: Column(        children: [          Container(            width: 44,            height: 44,            decoration: BoxDecoration(              color: color,              shape: BoxShape.circle,              border: Border.all(                color: isSelected ? Colors.white : Colors.transparent,                width: 3,              ),              boxShadow: isSelected ? [BoxShadow(color: color.withOpacity(0.6), blurRadius: 10, spreadRadius: 2)] : [],            ),          ),          const SizedBox(height: 6),          Text(name, style: TextStyle(color: isSelected ? Colors.white : Colors.grey, fontSize: 11)),        ],      ),    );  }}
