@@ -373,12 +373,12 @@ jobs:
               f.write(kt_code)
 
           main_activity_code = '''package com.sangguk.spark_app
-
-import io.flutter.embedding.android.FlutterActivity
-
-class MainActivity: FlutterActivity() {
-}
-'''
+          
+          import io.flutter.embedding.android.FlutterActivity
+          
+          class MainActivity: FlutterActivity() {
+          }
+          '''
           with open('android/app/src/main/kotlin/com/sangguk/spark_app/MainActivity.kt', 'w', encoding='utf-8') as f:
               f.write(main_activity_code)
 
