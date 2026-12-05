@@ -374,31 +374,11 @@ jobs:
 
           main_activity_code = '''package com.sangguk.spark_app
 
-          import android.os.Bundle
-          import android.os.Environment
-          import io.flutter.embedding.android.FlutterActivity
-          import java.io.File
+import io.flutter.embedding.android.FlutterActivity
 
-          class MainActivity : FlutterActivity() {
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  cleanupLegacyDownloads()
-              }
-
-              private fun cleanupLegacyDownloads() {
-                  try {
-                      val downloadDir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS))
-                      if (!downloadDir.exists()) return
-                      val files = downloadDir.listFiles { f ->
-                          f.isFile && ((f.name.startsWith("spark-") && (f.name.endsWith(".apk") || f.name.endsWith(".zip"))) || (f.name.startsWith("app-release") && f.name.endsWith(".apk")))
-                      } ?: return
-                      if (files.size <= 1) return
-                      files.sortedByDescending { it.lastModified() }.drop(1).forEach { it.delete() }
-                  } catch (_: Exception) {
-                  }
-              }
-          }
-          '''
+class MainActivity: FlutterActivity() {
+}
+'''
           with open('android/app/src/main/kotlin/com/sangguk/spark_app/MainActivity.kt', 'w', encoding='utf-8') as f:
               f.write(main_activity_code)
 
