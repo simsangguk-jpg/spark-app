@@ -69,13 +69,13 @@ jobs:
 
           # 반투명 글래스 배경 (#B3000000: 70% 블랙 반투명) 및 2~3줄 자동 개행
           with open('android/app/src/main/res/layout/spark_widget.xml', 'w', encoding='utf-8') as f:
-              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#B3000000"\n    android:padding="14dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="22sp"\n        android:textStyle="bold"\n        android:maxLines="3"\n        android:lineSpacingExtra="4dp" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="8dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#D0D0D0"\n        android:textSize="14sp"\n        android:maxLines="2" /' + R + '\n' + L + '/LinearLayout' + R)
+              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#B3000000"\n    android:padding="14dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="28sp"\n        android:textStyle="bold"\n        android:maxLines="4"\n        android:lineSpacingExtra="5dp" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="8dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#D0D0D0"\n        android:textSize="16sp"\n        android:maxLines="2" /' + R + '\n' + L + '/LinearLayout' + R)
 
           with open('android/app/src/main/res/layout/spark_widget_3x1.xml', 'w', encoding='utf-8') as f:
-              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container_3x1"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#B3000000"\n    android:padding="8dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title_3x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="17sp"\n        android:textStyle="bold"\n        android:maxLines="2"\n        android:lineSpacingExtra="2dp" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub_3x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="3dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#D0D0D0"\n        android:textSize="12sp"\n        android:maxLines="1" /' + R + '\n' + L + '/LinearLayout' + R)
+              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container_3x1"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#B3000000"\n    android:padding="8dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title_3x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="22sp"\n        android:textStyle="bold"\n        android:maxLines="3"\n        android:lineSpacingExtra="3dp" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub_3x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="3dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#D0D0D0"\n        android:textSize="13sp"\n        android:maxLines="2" /' + R + '\n' + L + '/LinearLayout' + R)
 
           with open('android/app/src/main/res/layout/spark_widget_2x1.xml', 'w', encoding='utf-8') as f:
-              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container_2x1"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#B3000000"\n    android:padding="6dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title_2x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="14sp"\n        android:textStyle="bold"\n        android:maxLines="2"\n        android:lineSpacingExtra="2dp" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub_2x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="2dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#D0D0D0"\n        android:textSize="11sp"\n        android:maxLines="1" /' + R + '\n' + L + '/LinearLayout' + R)
+              f.write(L + '?xml version="1.0" encoding="utf-8"?' + R + '\n' + L + 'LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:id="@+id/widget_container_2x1"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:background="#B3000000"\n    android:padding="6dp"' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_title_2x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:gravity="center"\n        android:text="지금 시작하는 게 가장 빠르다."\n        android:textColor="#00FF88"\n        android:textSize="18sp"\n        android:textStyle="bold"\n        android:maxLines="3"\n        android:lineSpacingExtra="2dp" /' + R + '\n    ' + L + 'TextView\n        android:id="@+id/widget_sub_2x1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:layout_marginTop="2dp"\n        android:gravity="center"\n        android:text="현재에 안주하지 마라."\n        android:textColor="#D0D0D0"\n        android:textSize="12sp"\n        android:maxLines="2" /' + R + '\n' + L + '/LinearLayout' + R)
 
           kt_code = '''package com.sangguk.spark_app
 
@@ -371,6 +371,36 @@ jobs:
           '''
           with open('android/app/src/main/kotlin/com/sangguk/spark_app/SparkWidgetProvider.kt', 'w', encoding='utf-8') as f:
               f.write(kt_code)
+
+          main_activity_code = '''package com.sangguk.spark_app
+
+          import android.os.Bundle
+          import android.os.Environment
+          import io.flutter.embedding.android.FlutterActivity
+          import java.io.File
+
+          class MainActivity : FlutterActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  cleanupLegacyDownloads()
+              }
+
+              private fun cleanupLegacyDownloads() {
+                  try {
+                      val downloadDir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS))
+                      if (!downloadDir.exists()) return
+                      val files = downloadDir.listFiles { f ->
+                          f.isFile && ((f.name.startsWith("spark-") && (f.name.endsWith(".apk") || f.name.endsWith(".zip"))) || (f.name.startsWith("app-release") && f.name.endsWith(".apk")))
+                      } ?: return
+                      if (files.size <= 1) return
+                      files.sortedByDescending { it.lastModified() }.drop(1).forEach { it.delete() }
+                  } catch (_: Exception) {
+                  }
+              }
+          }
+          '''
+          with open('android/app/src/main/kotlin/com/sangguk/spark_app/MainActivity.kt', 'w', encoding='utf-8') as f:
+              f.write(main_activity_code)
 
           with open('android/app/src/main/AndroidManifest.xml', 'r', encoding='utf-8') as f:
               c = f.read()
